@@ -1,0 +1,32 @@
+.grid-demo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.overview {
+  grid-column: span 2;
+}
+
+.schedule {
+  grid-row: span 2;
+}
+
+.flex-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.flex-demo .tile {
+  flex: 1 1 10rem;
+}
+
+.flex-demo .in-progress {
+  flex-grow: 2;
+}
+
+.tile {
+  border: 1px solid;
+  overflow-wrap: anywhere;
+}

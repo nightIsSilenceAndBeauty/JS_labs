@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Flexbox</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <a href="index.html">На главную</a>
+    <h1>CSS Flexbox</h1>
+    <p>Блок "В работе" получает вдвое большую долю свободного места</p>
+    <p>Если блоки не помещаются в ряд, они переносятся</p>
+
+    <div class="flex-demo">
+      <section class="tile">
+        <h2>Запланировано</h2>
+        <p><code>flex-grow: 1</code></p>
+      </section>
+      <section class="tile in-progress">
+        <h2>В работе</h2>
+        <p><code>flex-grow: 2</code></p>
+      </section>
+      <section class="tile">
+        <h2>Готово</h2>
+        <p><code>flex-grow: 1</code></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
