@@ -1,0 +1,25 @@
+.dock {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  list-style: none;
+}
+
+.dock img {
+  display: block;
+  pointer-events: none;
+}
+
+.dock li:hover img {
+  transform: scale(1.5);
+}
+
+.dock li:hover + li img,
+.dock li:has(+ li:hover) img {
+  transform: scale(1.25);
+}
+
+.dock li:hover + li + li img,
+.dock li:has(+ li + li:hover) img {
+  transform: scale(1.1);
+}
