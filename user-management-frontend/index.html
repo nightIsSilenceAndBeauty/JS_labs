@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Управление пользователями</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <section id="login" data-page>
+      <h1>Вход</h1>
+      <form id="login-form">
+        <label>Почта или телефон
+          <input name="contact" autocomplete="username" required>
+        </label>
+        <label>Пароль
+          <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <p data-message role="status"></p>
+        <button type="submit">Войти</button>
+        <button type="button" data-open="register">Регистрация</button>
+      </form>
+    </section>
+
+    <section id="register" data-page hidden>
+      <h1>Регистрация</h1>
+      <form id="register-form">
+        <label>Имя
+          <input name="displayName" autocomplete="name" required>
+        </label>
+        <label>Почта или телефон
+          <input name="contact" autocomplete="username" required>
+        </label>
+        <label>Пароль
+          <input type="password" name="password" autocomplete="new-password" minlength="6" required>
+        </label>
+        <p data-message role="status"></p>
+        <button type="submit">Далее</button>
+        <button type="button" data-open="login">Ко входу</button>
+      </form>
+    </section>
+
+    <section id="verify" data-page hidden>
+      <h1>Подтверждение</h1>
+      <p>Подтвердите контакт <strong id="verify-contact"></strong></p>
+      <form id="verify-form">
+        <label>Код подтверждения
+          <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+        </label>
+        <p data-message role="status"></p>
+        <button type="submit">Подтвердить</button>
+        <button type="button" data-open="register">Назад</button>
+      </form>
+    </section>
+
+    <section id="dashboard" data-page hidden>
+      <h1>Профиль</h1>
+      <nav aria-label="Настройки профиля">
+        <button type="button" data-tab="profile" aria-controls="profile" aria-pressed="true">Общие данные</button>
+        <button type="button" data-tab="security" aria-controls="security" aria-pressed="false">Безопасность</button>
+        <button type="button" id="logout">Выйти</button>
+      </nav>
+
+      <section id="profile" data-panel>
+        <h2>Общие данные</h2>
+        <form id="profile-form">
+          <label>Имя
+            <input name="displayName" autocomplete="name" required>
+          </label>
+          <label>Почта или телефон
+            <input name="contact" readonly>
+          </label>
+          <p data-message role="status"></p>
+          <button type="submit">Сохранить</button>
+        </form>
+      </section>
+
+      <section id="security" data-panel hidden>
+        <h2>Изменение пароля</h2>
+        <form id="password-form">
+          <label>Текущий пароль
+            <input type="password" name="currentPassword" autocomplete="current-password" required>
+          </label>
+          <label>Новый пароль
+            <input type="password" name="newPassword" autocomplete="new-password" minlength="6" required>
+          </label>
+          <p data-message role="status"></p>
+          <button type="submit">Изменить пароль</button>
+        </form>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
