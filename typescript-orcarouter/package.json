@@ -1,0 +1,9 @@
+{
+  "name": "typescript-orcarouter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "openai": "7.72.0"
+  }
+}
