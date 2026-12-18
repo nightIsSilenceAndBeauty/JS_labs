@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Чат с OrcaRouter</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Чат с OrcaRouter</h1>
+
+    <section id="auth" hidden>
+      <form id="auth-form">
+        <label>Логин
+          <input name="username" autocomplete="username" minlength="3" maxlength="32" required>
+        </label>
+        <label>Пароль
+          <input type="password" name="password" autocomplete="current-password" minlength="8" maxlength="128" required>
+        </label>
+        <div class="actions">
+          <button type="submit" value="login">Войти</button>
+          <button type="submit" value="register">Зарегистрироваться</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="workspace" hidden>
+      <div class="actions">
+        <strong id="username"></strong>
+        <button id="logout" type="button">Выйти</button>
+      </div>
+      <ol id="history" aria-label="Последние 10 вопросов и ответов"></ol>
+      <form id="chat-form">
+        <label>Вопрос
+          <textarea name="question" maxlength="2000" rows="3" required></textarea>
+        </label>
+        <div class="actions">
+          <button type="submit">Отправить</button>
+          <span id="pending" hidden>Ждём ответ</span>
+        </div>
+      </form>
+
+      <details>
+        <summary>Личные заметки</summary>
+        <form id="notes-form">
+          <label>Название
+            <input name="title" maxlength="120" required>
+          </label>
+          <label>Текст
+            <textarea name="body" maxlength="3000" rows="4" required></textarea>
+          </label>
+          <button type="submit">Добавить заметку</button>
+        </form>
+        <ul id="notes"></ul>
+      </details>
+    </section>
+
+    <p id="status" role="status"></p>
+  </main>
+</body>
+</html>
